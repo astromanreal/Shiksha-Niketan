@@ -1,0 +1,6 @@
+{
+  "name": "Shiksha Niketan",
+  "description": "Digital brochure for Shiksha Niketan, a warm and nurturing primary school near Chirki, Pirtand in Giridih District, Jharkhand.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
