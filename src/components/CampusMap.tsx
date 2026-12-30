@@ -28,17 +28,17 @@ export function CampusMap({ heightClass = 'h-[420px]' }: CampusMapProps) {
   if (!hasApiKey) {
     return (
       <div
-        className={`w-full ${heightClass} rounded-2xl bg-[#EBF1FE] border border-[#1E40AF]/15 flex flex-col items-center justify-center p-8 text-center gap-4`}
+        className={`w-full ${heightClass} rounded-2xl bg-[#EBF1FE] dark:bg-[#1B2436] border border-[#1E40AF]/15 dark:border-white/10 flex flex-col items-center justify-center p-8 text-center gap-4`}
       >
-        <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#1E40AF] shadow-sm">
+        <div className="w-12 h-12 rounded-full bg-white dark:bg-[#0F141F] flex items-center justify-center text-[#1E40AF] dark:text-[#93C5FD] shadow-sm">
           <MapPin className="w-6 h-6" aria-hidden="true" />
         </div>
         <div className="space-y-1.5 max-w-md">
-          <p className="font-display text-lg font-semibold text-[#1D2433]">
+          <p className="font-display text-lg font-semibold text-[#1D2433] dark:text-[#F3F4F6]">
             {SCHOOL_INFO.name}
           </p>
-          <p className="text-sm text-[#525B6E]">{address}</p>
-          <p className="text-xs text-[#525B6E] tabular-nums">
+          <p className="text-sm text-[#525B6E] dark:text-[#B4BED0]">{address}</p>
+          <p className="text-xs text-[#525B6E] dark:text-[#9CA8BC] tabular-nums">
             Coordinates: {SCHOOL_INFO.coordinates.lat},{' '}
             {SCHOOL_INFO.coordinates.lng}
           </p>
@@ -47,7 +47,7 @@ export function CampusMap({ heightClass = 'h-[420px]' }: CampusMapProps) {
           href={SCHOOL_INFO.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E40AF] text-white text-sm font-semibold hover:bg-[#1E3A8A] transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E40AF] dark:bg-[#2563EB] text-white text-sm font-semibold hover:bg-[#1E3A8A] dark:hover:bg-[#3B82F6] transition-colors"
         >
           Open in Google Maps
           <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function CampusMap({ heightClass = 'h-[420px]' }: CampusMapProps) {
 
   return (
     <div
-      className={`w-full ${heightClass} rounded-2xl overflow-hidden border border-[#1D2433]/10 bg-[#F7F2E4]`}
+      className={`w-full ${heightClass} rounded-2xl overflow-hidden border border-[#1D2433]/10 dark:border-white/10 bg-[#F7F2E4] dark:bg-[#1B2436]`}
     >
       <GoogleMap
         defaultCenter={SCHOOL_INFO.coordinates}

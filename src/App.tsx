@@ -54,10 +54,31 @@ function MapsWrapper({
   );
 }
 
+function getInitialTheme(): 'light' | 'dark' {
+  try {
+    const saved = localStorage.getItem('shiksha_niketan_theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
+
 export default function App() {
   const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string) || '';
   const [route, setRoute] = useState<PageRoute>(getInitialRoute);
   const [quotaReached, setQuotaReached] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
+
+  useEffect(() => {
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      localStorage.setItem('shiksha_niketan_theme', theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -74,6 +95,10 @@ export default function App() {
       window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
   }, []);
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   const navigate = (nextRoute: PageRoute) => {
     setRoute(nextRoute);
     const nextHash = nextRoute === 'home' ? '#home' : `#${nextRoute}`;
@@ -85,9 +110,9 @@ export default function App() {
 
   return (
     <MapsWrapper apiKey={apiKey}>
-      <div className="min-h-screen flex flex-col bg-[#FFFDF7] text-[#1D2433]">
+      <div className="min-h-screen flex flex-col bg-[#FFFDF7] text-[#1D2433] dark:bg-[#0F141F] dark:text-[#F3F4F6] transition-colors duration-200">
         {quotaReached && (
-          <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+          <div className="bg-amber-50 border-b border-amber-200 text-amber-900 dark:bg-amber-950/80 dark:border-amber-700/60 dark:text-amber-100 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
             <span>
               Google Maps Platform quota reached. If you are the app owner,
               visit{' '}
@@ -95,7 +120,7 @@ export default function App() {
                 href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline font-semibold text-amber-950 hover:text-amber-800"
+                className="underline font-semibold text-amber-950 hover:text-amber-800 dark:text-amber-200 dark:hover:text-white"
               >
                 maps developer site
               </a>{' '}
@@ -104,7 +129,12 @@ export default function App() {
           </div>
         )}
 
-        <Navbar currentRoute={route} onNavigate={navigate} />
+        <Navbar
+          currentRoute={route}
+          onNavigate={navigate}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
 
         <main className="flex-1">
           {route === 'home' && <HomePage onNavigate={navigate} />}

@@ -27,14 +27,14 @@ export function StarRating({
             className={`${iconSize} ${
               index <= rounded
                 ? 'fill-[#F59E0B] text-[#F59E0B]'
-                : 'fill-transparent text-[#D6D3C9]'
+                : 'fill-transparent text-[#D6D3C9] dark:text-[#475569]'
             }`}
             aria-hidden="true"
           />
         ))}
       </span>
       {showValue && (
-        <span className="ml-1 font-semibold text-[#1D2433] tabular-nums">
+        <span className="ml-1 font-semibold text-[#1D2433] dark:text-[#F3F4F6] tabular-nums">
           {rating.toFixed(1)}
         </span>
       )}

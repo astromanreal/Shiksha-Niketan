@@ -20,6 +20,21 @@ console.error = (...args: unknown[]) => {
   }
 };
 
+// Apply saved theme preference before first paint to avoid flashing
+try {
+  const savedTheme = localStorage.getItem('shiksha_niketan_theme');
+  const prefersDark =
+    window.matchMedia &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+  }
+} catch {
+  // Ignore storage restrictions
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

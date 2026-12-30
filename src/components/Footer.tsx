@@ -19,15 +19,15 @@ export function Footer({ onNavigate }: FooterProps) {
   );
 
   return (
-    <footer className="border-t border-[#1D2433]/10 bg-[#F7F2E4] text-[#1D2433]">
+    <footer className="border-t border-[#1D2433]/10 dark:border-white/10 bg-[#F7F2E4] dark:bg-[#141B29] text-[#1D2433] dark:text-[#F3F4F6] transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#1D2433]/10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#1D2433]/10 dark:border-white/10">
           {/* Brand & Brochure Invitation */}
           <div className="md:col-span-5 space-y-4">
-            <h2 className="font-display text-2xl font-bold text-[#1E3A8A]">
+            <h2 className="font-display text-2xl font-bold text-[#1E3A8A] dark:text-[#93C5FD]">
               {SCHOOL_INFO.name}
             </h2>
-            <p className="text-[15px] leading-relaxed text-[#525B6E] max-w-md">
+            <p className="text-[15px] leading-relaxed text-[#525B6E] dark:text-[#B4BED0] max-w-md">
               We warmly invite parents and families from Chirki, Pirtand, and
               nearby villages to visit our campus, meet our teachers, and see
               how young learners begin their journey with care and joy.
@@ -36,7 +36,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('admissions')}
-                className="px-5 py-2.5 rounded-full bg-[#1E40AF] text-white text-sm font-semibold hover:bg-[#1E3A8A] transition-colors whitespace-nowrap"
+                className="px-5 py-2.5 rounded-full bg-[#1E40AF] dark:bg-[#2563EB] text-white text-sm font-semibold hover:bg-[#1E3A8A] dark:hover:bg-[#3B82F6] transition-colors whitespace-nowrap"
               >
                 Schedule a Visit
               </button>
@@ -44,7 +44,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={`https://wa.me/?text=${shareText}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#15803D]/30 bg-white text-[#15803D] text-sm font-semibold hover:bg-[#E8F5EC] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#15803D]/30 dark:border-[#4ADE80]/30 bg-white dark:bg-[#1B2436] text-[#15803D] dark:text-[#4ADE80] text-sm font-semibold hover:bg-[#E8F5EC] dark:hover:bg-[#15803D]/20 transition-colors whitespace-nowrap"
               >
                 <Share2 className="w-4 h-4" aria-hidden="true" />
                 Share Brochure
@@ -54,10 +54,10 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Explore Links */}
           <div className="md:col-span-3 space-y-3">
-            <p className="text-sm font-semibold text-[#1D2433]">
+            <p className="text-sm font-semibold text-[#1D2433] dark:text-[#F3F4F6]">
               Explore Brochure
             </p>
-            <ul className="space-y-2.5 text-[15px] text-[#525B6E]">
+            <ul className="space-y-2.5 text-[15px] text-[#525B6E] dark:text-[#B4BED0]">
               {[
                 { label: 'Home', route: 'home' as PageRoute },
                 { label: 'About Us & Vision', route: 'about' as PageRoute },
@@ -71,7 +71,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate(link.route)}
-                    className="hover:text-[#1E40AF] transition-colors"
+                    className="hover:text-[#1E40AF] dark:hover:text-[#93C5FD] transition-colors"
                   >
                     {link.label}
                   </button>
@@ -82,13 +82,13 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Contact & Directions */}
           <div className="md:col-span-4 space-y-3">
-            <p className="text-sm font-semibold text-[#1D2433]">
+            <p className="text-sm font-semibold text-[#1D2433] dark:text-[#F3F4F6]">
               Visit the Campus
             </p>
-            <div className="space-y-3 text-[15px] text-[#525B6E]">
+            <div className="space-y-3 text-[15px] text-[#525B6E] dark:text-[#B4BED0]">
               <p className="flex items-start gap-2.5 leading-relaxed">
                 <MapPin
-                  className="w-4 h-4 mt-1 shrink-0 text-[#15803D]"
+                  className="w-4 h-4 mt-1 shrink-0 text-[#15803D] dark:text-[#4ADE80]"
                   aria-hidden="true"
                 />
                 <span>{address}</span>
@@ -96,12 +96,12 @@ export function Footer({ onNavigate }: FooterProps) {
               {phone ? (
                 <p className="flex items-center gap-2.5">
                   <Phone
-                    className="w-4 h-4 shrink-0 text-[#1E40AF]"
+                    className="w-4 h-4 shrink-0 text-[#1E40AF] dark:text-[#93C5FD]"
                     aria-hidden="true"
                   />
                   <a
                     href={`tel:${phone.replace(/[^\d+]/g, '')}`}
-                    className="hover:text-[#1E40AF] font-medium tabular-nums"
+                    className="hover:text-[#1E40AF] dark:hover:text-[#93C5FD] font-medium tabular-nums"
                   >
                     {phone}
                   </a>
@@ -109,7 +109,7 @@ export function Footer({ onNavigate }: FooterProps) {
               ) : (
                 <p className="flex items-center gap-2.5">
                   <Phone
-                    className="w-4 h-4 shrink-0 text-[#1E40AF]"
+                    className="w-4 h-4 shrink-0 text-[#1E40AF] dark:text-[#93C5FD]"
                     aria-hidden="true"
                   />
                   <span>Office phone shared on campus visit</span>
@@ -119,7 +119,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E40AF] hover:text-[#1E3A8A] pt-1"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E40AF] hover:text-[#1E3A8A] dark:text-[#93C5FD] dark:hover:text-white pt-1"
               >
                 Open in Google Maps
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -128,7 +128,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#525B6E]">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#525B6E] dark:text-[#9CA8BC]">
           <p className="tabular-nums">
             © {new Date().getFullYear()} {SCHOOL_INFO.name} · Est.{' '}
             {SCHOOL_INFO.establishedYear} · UDISE {SCHOOL_INFO.udiseCode}
@@ -139,7 +139,7 @@ export function Footer({ onNavigate }: FooterProps) {
               href="https://maps.google.com/help/terms_maps/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-[#1D2433]"
+              className="underline hover:text-[#1D2433] dark:hover:text-white"
             >
               Google Maps Terms
             </a>
